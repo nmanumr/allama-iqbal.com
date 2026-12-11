@@ -3,6 +3,7 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 import SiteHeader from "@/components/nav/SiteHeader";
+import { SEARCH_PAGE_COLUMN, SEARCH_PLACEHOLDER } from "@/components/searchField";
 
 import indexItems from "../assets/new-index.json";
 import BookTimeline, { TimelineBook } from "./BookTimeline";
@@ -24,7 +25,7 @@ export default function Home() {
   return (
     <>
       <SiteHeader />
-      <main className="safe-px mx-auto max-w-[816px] pb-10 pt-6 font-mehr-nastaliq sm:pt-12" dir="rtl">
+      <main className={`${SEARCH_PAGE_COLUMN} pb-10`} dir="rtl">
         {/* The site bar already shows the name; keep the heading for screen readers and search engines. */}
         <h1 className="sr-only">کلیاتِ اقبال</h1>
 
@@ -33,7 +34,7 @@ export default function Home() {
           className="flex items-center gap-3 rounded-xl border border-gray-200 px-3.5 py-2 text-gray-500 hover:border-gray-300 hover:text-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 sm:px-4"
         >
           <MagnifyingGlassIcon aria-hidden className="size-5 shrink-0" strokeWidth={1.7} />
-          <span className="inline-block translate-y-[0.2em] text-base leading-[1.8]">کتاب، نظم یا شعر تلاش کریں</span>
+          <span className="inline-block translate-y-[0.2em] text-base leading-[1.8]">{SEARCH_PLACEHOLDER}</span>
         </Link>
 
         <BookTimeline books={books} />

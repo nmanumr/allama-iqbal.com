@@ -78,14 +78,14 @@ export default function BookTimeline({ books }: { books: TimelineBook[] }) {
                 {/* Label and count share a baseline; the pair is nudged together (see NUDGE). */}
                 <span className="inline-flex translate-y-[0.2em] items-baseline gap-1.5">
                   <span>{tab.label}</span>
-                  <span className="font-sans text-xs tabular-nums leading-none text-gray-500">{tab.count}</span>
+                  <span className="font-serif-en text-xs tabular-nums leading-none text-gray-500">{tab.count}</span>
                 </span>
               </button>
             );
           })}
         </div>
         {years.length > 0 && (
-          <span dir="ltr" className="hidden font-sans text-[13px] text-gray-500 sm:block">
+          <span dir="ltr" className="hidden font-serif-en text-[13px] text-gray-500 sm:block">
             {years[0]} – {years[years.length - 1]}
           </span>
         )}
@@ -108,7 +108,7 @@ export default function BookTimeline({ books }: { books: TimelineBook[] }) {
                   <span
                     dir="ltr"
                     className={clsx(
-                      "font-sans text-sm font-medium tabular-nums text-gray-900 sm:w-[52px] sm:shrink-0 sm:pt-3 sm:text-[17px]",
+                      "font-serif-en text-sm font-medium tabular-nums text-gray-900 sm:w-[52px] sm:shrink-0 sm:pt-3 sm:text-[17px]",
                       // Desktop has a year column, so a repeat fades; phones keep it beside the pill.
                       repeatYear && "sm:text-gray-300",
                     )}
@@ -122,7 +122,10 @@ export default function BookTimeline({ books }: { books: TimelineBook[] }) {
 
                 <span className="mt-0.5 flex min-w-0 flex-1 flex-col sm:mt-0">
                   <span className="text-[23px] leading-[1.8] text-gray-900 sm:text-[26px]">{book.name}</span>
-                  <span dir="ltr" className="text-right font-sans text-sm leading-snug text-gray-600 sm:text-[15px]">
+                  <span
+                    dir="ltr"
+                    className="text-right font-serif-en text-sm leading-snug text-gray-600 sm:text-[15px]"
+                  >
                     {book.en}
                     <span className="sm:hidden">
                       {book.en && " · "}
@@ -132,7 +135,7 @@ export default function BookTimeline({ books }: { books: TimelineBook[] }) {
                 </span>
 
                 <span className="hidden shrink-0 items-center gap-3 pt-2.5 sm:flex">
-                  <span dir="ltr" className="font-sans text-[13px] tabular-nums text-gray-500">
+                  <span dir="ltr" className="font-serif-en text-[13px] tabular-nums text-gray-500">
                     {book.poemCount} poems
                   </span>
                   <LanguagePill language={book.language} />

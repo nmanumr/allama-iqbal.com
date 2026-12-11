@@ -33,7 +33,7 @@ export function Stanza({ para }: { para: (typeof PoemType)["Para"][0] }) {
           </div>
         )}
         {(para as any)["name-en"] && (
-          <div dir="ltr" className="mx-auto max-w-screen-lg whitespace-pre-wrap text-base">
+          <div dir="ltr" className="mx-auto max-w-screen-lg whitespace-pre-wrap font-serif-en text-base">
             {(para as any)["name-en"]}
           </div>
         )}
@@ -63,7 +63,7 @@ export function Stanza({ para }: { para: (typeof PoemType)["Para"][0] }) {
                 {id && (
                   <Link
                     href={`#cplt${id}`}
-                    className="absolute inset-y-0 -start-2 hidden items-center font-sans text-xl font-black text-gray-200 transition hover:text-gray-400 sm:flex"
+                    className="absolute inset-y-0 -start-2 hidden items-center font-serif-en text-xl font-black text-gray-200 transition hover:text-gray-400 sm:flex"
                   >
                     {id}
                   </Link>
@@ -85,7 +85,7 @@ export function Stanza({ para }: { para: (typeof PoemType)["Para"][0] }) {
                     </div>
                   )}
                   {en && (
-                    <div className="whitespace-pre-line text-start font-mehr-nastaliq text-sm" dir="ltr">
+                    <div className="whitespace-pre-line text-start font-serif-en text-sm" dir="ltr">
                       {englishText}
                     </div>
                   )}

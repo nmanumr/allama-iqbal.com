@@ -35,7 +35,7 @@ const POPUP_MOTION =
   "origin-[var(--transform-origin)] transition-[transform,opacity] duration-150 ease-out data-[ending-style]:scale-[0.98] data-[ending-style]:opacity-0 data-[starting-style]:scale-[0.98] data-[starting-style]:opacity-0 motion-reduce:transition-none";
 
 function Num({ children }: { children: number }) {
-  return <span className="font-sans text-[11px] tabular-nums">{children}</span>;
+  return <span className="font-serif-en text-[11px] tabular-nums">{children}</span>;
 }
 
 function CardBody({ poem, direction }: { poem: AdjacentPreview; direction: "prev" | "next" }) {
@@ -76,7 +76,7 @@ function CardBody({ poem, direction }: { poem: AdjacentPreview; direction: "prev
       )}
 
       {(poem.en || poem.romanized) && (
-        <div dir="ltr" className="mt-1 truncate text-right font-sans text-[13px] leading-snug text-gray-500">
+        <div dir="ltr" className="mt-1 truncate text-right font-serif-en text-[13px] leading-snug text-gray-500">
           {poem.en ?? poem.romanized}
         </div>
       )}

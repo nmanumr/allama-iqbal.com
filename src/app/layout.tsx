@@ -3,7 +3,7 @@ import { Suspense } from "react";
 
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
-import { Noto_Nastaliq_Urdu } from "next/font/google";
+import { Literata, Noto_Nastaliq_Urdu } from "next/font/google";
 import NextTopLoader from "nextjs-toploader";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 
@@ -30,6 +30,12 @@ const font = Noto_Nastaliq_Urdu({
   subsets: ["arabic"],
 });
 
+/** All Latin text (English titles, translations, numbers) is Literata, upright: `font-serif-en`. No sans anywhere. */
+const serifEn = Literata({
+  variable: "--font-serif-en",
+  subsets: ["latin"],
+});
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -37,7 +43,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="h-full">
-      <body className={clsx(font.variable, "h-full antialiased")}>
+      <body className={clsx(font.variable, serifEn.variable, "h-full font-serif-en antialiased")}>
         <NuqsAdapter>
           <NextTopLoader />
           <Suspense fallback={null}>

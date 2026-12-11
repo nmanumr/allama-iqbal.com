@@ -91,7 +91,7 @@ function SettingRow({
             dir="ltr"
             lang="en"
             className={clsx(
-              "text-right font-sans font-medium leading-normal text-gray-900",
+              "text-right font-serif-en font-medium leading-normal text-gray-900",
               sheet ? "text-base" : "text-sm",
             )}
           >
@@ -106,7 +106,7 @@ function SettingRow({
               dir="ltr"
               lang="en"
               className={clsx(
-                "truncate text-left font-sans leading-normal text-gray-500",
+                "truncate text-left font-serif-en leading-normal text-gray-500",
                 sheet ? "text-[13px]" : "text-xs",
               )}
             >

@@ -125,7 +125,11 @@ export default async function Poem({ params }: Props) {
                 {(poem as any)["name-ur"]}
               </div>
             )}
-            {poem["name-en"] && <div dir="ltr">{poem["name-en"]}</div>}
+            {poem["name-en"] && (
+              <div dir="ltr" className="font-serif-en">
+                {poem["name-en"]}
+              </div>
+            )}
           </div>
 
           <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-center font-nastaliq leading-[2.2] @container">

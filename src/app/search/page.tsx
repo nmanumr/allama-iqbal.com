@@ -10,6 +10,7 @@ import Link from "next/link";
 import SearchBox from "@/app/search/SearchBox";
 import EmptySearchIllustration from "@/components/EmptySearchIllustration";
 import SiteHeader from "@/components/nav/SiteHeader";
+import { SEARCH_PAGE_COLUMN } from "@/components/searchField";
 
 const searchClient = algoliasearch(process.env.NEXT_PUBLIC_ALGOLIA_APP_ID!, process.env.NEXT_PUBLIC_ALGOLIA_API_KEY!);
 
@@ -262,7 +263,7 @@ function HitSection({
     <section className="mb-10">
       <h2 className="mb-2 flex items-baseline gap-x-2 border-b border-[#EFEDE8] px-4 pb-2 text-lg text-[#9A9A9A]">
         <span>{heading}</span>
-        <span className="text-sm">{nbHits}</span>
+        <span className="font-serif-en text-sm">{nbHits}</span>
       </h2>
       {items.map((hit) => (
         <HitComponent hit={hit} key={hit.objectID} />
@@ -364,10 +365,7 @@ export default function SearchPage() {
   return (
     <div className="flex min-h-full flex-col">
       <SiteHeader />
-      <div
-        className="mx-auto flex w-full flex-1 flex-col px-4 py-8 font-nastaliq leading-[2] sm:px-6 md:max-w-2xl md:px-4 lg:max-w-4xl lg:px-12"
-        dir="rtl"
-      >
+      <div className={`${SEARCH_PAGE_COLUMN} flex flex-1 flex-col pb-8 leading-[1.8]`} dir="rtl">
         {/* Plain `InstantSearch`, not `InstantSearchNext`: on client-side navigation the latter re-adds every
           widget on each render until the first results arrive, piling up thousands of duplicate widgets. */}
         <InstantSearch

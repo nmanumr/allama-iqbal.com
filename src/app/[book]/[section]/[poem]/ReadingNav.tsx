@@ -65,9 +65,9 @@ export function ReadingBar({
             // The Latin digits use the sans font with normal metrics and stay put.
             <span className="ms-2 flex items-center gap-1 whitespace-nowrap text-[13px] leading-[1.8] text-gray-500">
               <span className="inline-block translate-y-[0.2em]">نظم</span>
-              <span className="font-sans text-xs tabular-nums">{position.index + 1}</span>
+              <span className="font-serif-en text-xs tabular-nums">{position.index + 1}</span>
               <span className="inline-block translate-y-[0.2em]">از</span>
-              <span className="font-sans text-xs tabular-nums">{position.total}</span>
+              <span className="font-serif-en text-xs tabular-nums">{position.total}</span>
             </span>
           )}
           <AdjacentButton poem={prev} direction="prev" />

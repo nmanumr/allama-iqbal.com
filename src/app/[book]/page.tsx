@@ -26,7 +26,7 @@ export default async function Book({ params }: Props) {
         dir="rtl"
       >
         <div className="my-20 text-4xl">
-          <span className="pe-4">({bookIndex + 1})</span> {book.name}
+          <span className="pe-4 font-serif-en">({bookIndex + 1})</span> {book.name}
         </div>
         {book.sections.map((section, sectionIndex) => (
           <section key={section.id} id={section.id} className="mt-10">
@@ -35,7 +35,7 @@ export default async function Book({ params }: Props) {
                 href={`#${section.slug}`}
                 className="sticky top-0 block border-b border-gray-200 bg-white py-4 text-xl"
               >
-                <span className="pe-4">({sectionIndex + 1})</span> {section.name}
+                <span className="pe-4 font-serif-en">({sectionIndex + 1})</span> {section.name}
               </Link>
             )}
 
@@ -46,7 +46,7 @@ export default async function Book({ params }: Props) {
                 className="text-baseline flex flex-col gap-x-3 gap-y-2 border-b border-dashed border-gray-300 px-4 py-4 text-start leading-[2] sm:flex-row sm:border-b-0"
               >
                 <div className="flex gap-x-3">
-                  <div>({poemIndex + 1})</div>
+                  <div className="font-serif-en">({poemIndex + 1})</div>
                   <div>{poem.name}</div>
                 </div>
 
@@ -55,8 +55,8 @@ export default async function Book({ params }: Props) {
                     <div className="hidden flex-1 border-b border-dashed border-gray-300 sm:block"></div>
 
                     <div dir="ltr" className="flex gap-x-2 text-start">
-                      <div>{poemIndex + 1}.</div>
-                      <div>{(poem.nameAlt as any)?.en}</div>
+                      <div className="font-serif-en">{poemIndex + 1}.</div>
+                      <div className="font-serif-en">{(poem.nameAlt as any)?.en}</div>
                     </div>
                   </>
                 )}

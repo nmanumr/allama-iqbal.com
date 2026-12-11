@@ -11,8 +11,11 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        "mehr-nastaliq": ['"Mehr_Nastaliq_Web"'],
-        nastaliq: ["var(--font-nastaliq)"],
+        // Nastaliq fonts have no (or plain) Latin glyphs; digits and English inside Urdu text fall
+        // back to the site's Latin serif instead of the browser default.
+        "mehr-nastaliq": ['"Mehr_Nastaliq_Web"', "var(--font-serif-en)", "Georgia", "serif"],
+        nastaliq: ["var(--font-nastaliq)", "var(--font-serif-en)", "Georgia", "serif"],
+        "serif-en": ["var(--font-serif-en)", "Georgia", "serif"],
       },
     },
   },

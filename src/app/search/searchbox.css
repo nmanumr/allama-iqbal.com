@@ -1,9 +1,29 @@
+/*
+ * Matches the home page's search link (src/app/page.tsx) to the pixel, so moving between the two
+ * pages doesn't shift the box: 1px gray-200 border, 12px radius, 16px Mehr at line-height 1.8, and
+ * the text starting after the 20px icon + 12px gap. The home link nudges its Mehr text down 0.2em
+ * (Mehr inks high); an editor can't transform its text, so the nudge moves into the vertical padding
+ * here — 0.5rem ± 0.2em keeps the same total height.
+ */
 .editor .tiptap {
-  padding: theme(spacing.[2.5]) theme(spacing.4);
-  padding-inline-start: theme(spacing.10);
-  border: 1px solid theme(colors.gray.300);
+  /* ProseMirror's base CSS turns ligatures off (a Chrome caret workaround). Nastaliq joins its
+     letters through ligatures, so without this the text and placeholder render disconnected. */
+  font-variant-ligatures: normal;
+  font-feature-settings: normal;
+  font-size: theme(fontSize.base);
+  line-height: 1.8;
+  padding-top: calc(theme(spacing.2) + 0.2em);
+  padding-bottom: calc(theme(spacing.2) - 0.2em);
+  padding-inline-start: calc(theme(spacing.[3.5]) + theme(spacing.5) + theme(spacing.3));
+  /* Clears the language button at the end of the box (5px inset + ~76px button + a little air). */
+  padding-inline-end: 88px;
+  border: 1px solid theme(colors.gray.200);
+  border-radius: theme(borderRadius.xl);
 
-  @apply rounded-md;
+  &:focus {
+    outline: none;
+    border-color: theme(colors.gray.400);
+  }
 
   p.is-editor-empty:first-child::before {
     color: theme(colors.gray.500);
@@ -11,5 +31,11 @@
     float: inline-start;
     height: 0;
     pointer-events: none;
+  }
+}
+
+@media (min-width: theme(screens.sm)) {
+  .editor .tiptap {
+    padding-inline-start: calc(theme(spacing.4) + theme(spacing.5) + theme(spacing.3));
   }
 }
