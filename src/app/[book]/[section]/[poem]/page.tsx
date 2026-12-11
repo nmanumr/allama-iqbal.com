@@ -85,31 +85,34 @@ export default async function Poem({ params }: Props) {
           )}
 
           <div className="mx-auto mt-24 flex w-full max-w-6xl justify-between gap-x-10 px-4 pb-10 font-nastaliq leading-[1.8] sm:grid-cols-2">
-            {next && (
-              <Link
-                href={`/${next.book.slug}/${next.section.slug}/${next.slug}`}
-                className="flex items-center justify-start gap-x-4 pe-10 text-start text-xl font-semibold"
-              >
-                <ChevronRightIcon className="relative -bottom-4 size-8" />
-                <div className="space-y-4 text-lg">
-                  <div className="text-xs">{[next.book.name, next.section.name].filter(Boolean).join(" > ")}</div>
-                  <div>{next.name}</div>
-                </div>
-              </Link>
-            )}
+            {/* Same order as the reading bar: in RTL, previous sits on the right and next on the left. */}
             {prev ? (
               <Link
                 href={`/${prev.book.slug}/${prev.section.slug}/${prev.slug}`}
-                className="hidden items-center justify-end gap-x-4 ps-10 text-end text-xl md:flex"
+                aria-label={`پچھلی نظم: ${prev.name}`}
+                className="hidden items-center justify-start gap-x-4 pe-10 text-start text-xl md:flex"
               >
+                <ChevronRightIcon aria-hidden className="relative -bottom-4 size-8 shrink-0" />
                 <div className="space-y-4 text-lg">
-                  <div className="text-xs">{[prev.book.name, prev.section.name].filter(Boolean).join(" > ")}</div>
+                  <div className="text-xs">{[prev.book.name, prev.section.name].filter(Boolean).join(" › ")}</div>
                   <div>{prev.name}</div>
                 </div>
-                <ChevronLeftIcon className="relative -bottom-4 size-8" />
               </Link>
             ) : (
               <span />
+            )}
+            {next && (
+              <Link
+                href={`/${next.book.slug}/${next.section.slug}/${next.slug}`}
+                aria-label={`اگلی نظم: ${next.name}`}
+                className="ms-auto flex items-center justify-end gap-x-4 ps-10 text-end text-xl"
+              >
+                <div className="space-y-4 text-lg">
+                  <div className="text-xs">{[next.book.name, next.section.name].filter(Boolean).join(" › ")}</div>
+                  <div>{next.name}</div>
+                </div>
+                <ChevronLeftIcon aria-hidden className="relative -bottom-4 size-8 shrink-0" />
+              </Link>
             )}
           </div>
         </div>

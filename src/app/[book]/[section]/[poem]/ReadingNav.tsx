@@ -14,7 +14,8 @@ type Crumb = { label: string; href?: string };
 type AdjacentLink = { href: string; name: string } | null;
 
 const FOCUS_RING = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400";
-const ICON_BUTTON = `flex size-10 items-center justify-center rounded-lg text-gray-700 hover:bg-gray-100 hover:text-gray-900 ${FOCUS_RING}`;
+const ICON_BOX = "flex size-10 items-center justify-center rounded-lg";
+const ICON_BUTTON = `${ICON_BOX} text-gray-700 hover:bg-gray-100 hover:text-gray-900 ${FOCUS_RING}`;
 
 /** `›` reads in the direction of travel for RTL text, so it needs no mirroring. */
 function Separator() {
@@ -36,8 +37,14 @@ function AdjacentButton({
 }) {
   if (!link) {
     return (
-      <span aria-hidden className={clsx(ICON_BUTTON, "pointer-events-none text-gray-300")}>
-        <Icon className="size-[18px]" strokeWidth={1.8} />
+      // Faded and inert, but still announced, so the pair always reads as two buttons.
+      <span
+        role="link"
+        aria-disabled="true"
+        aria-label={label}
+        className={clsx(ICON_BOX, "cursor-not-allowed text-gray-300")}
+      >
+        <Icon aria-hidden className="size-[18px]" strokeWidth={1.8} />
       </span>
     );
   }
@@ -87,7 +94,8 @@ export function ReadingBar({
         </nav>
         <div className="flex items-center gap-0.5">
           {position.index >= 0 && (
-            <span className="ms-2 whitespace-nowrap text-[13px] leading-[1.8] text-gray-500">
+            // Mehr inks ~0.2em above the line box's centre; nudge it level with the icons beside it.
+            <span className="ms-2 inline-block translate-y-[0.2em] whitespace-nowrap text-[13px] leading-[1.8] text-gray-500">
               نظم {urNumberFormat.format(position.index + 1)} از {urNumberFormat.format(position.total)}
             </span>
           )}
