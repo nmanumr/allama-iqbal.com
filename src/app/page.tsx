@@ -3,7 +3,6 @@ import { Metadata } from "next";
 import Link from "next/link";
 
 import SiteHeader from "@/components/nav/SiteHeader";
-import { urNumberFormat } from "@/utils/intl";
 
 import indexItems from "../assets/new-index.json";
 
@@ -43,7 +42,7 @@ export default async function Home() {
               <div className="flex flex-col items-stretch justify-between sm:flex-row">
                 <div className="mb-2 flex flex-col items-start space-y-3 text-start sm:mb-0">
                   <div className="text-lg">
-                    <span className="me-2">({urNumberFormat.format(index + 1)})</span>
+                    <span className="me-2">({index + 1})</span>
                     {book.name}
                   </div>
                   <div className="text-sm text-gray-600">

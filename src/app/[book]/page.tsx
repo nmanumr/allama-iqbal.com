@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 
 import indexItems from "@/assets/new-index.json";
 import SiteHeader from "@/components/nav/SiteHeader";
-import { urNumberFormat } from "@/utils/intl";
 
 interface Props {
   params: Promise<{ book: string }>;
@@ -27,7 +26,7 @@ export default async function Book({ params }: Props) {
         dir="rtl"
       >
         <div className="my-20 text-4xl">
-          <span className="pe-4">({urNumberFormat.format(bookIndex + 1)})</span> {book.name}
+          <span className="pe-4">({bookIndex + 1})</span> {book.name}
         </div>
         {book.sections.map((section, sectionIndex) => (
           <section key={section.id} id={section.id} className="mt-10">
@@ -36,7 +35,7 @@ export default async function Book({ params }: Props) {
                 href={`#${section.slug}`}
                 className="sticky top-0 block border-b border-gray-200 bg-white py-4 text-xl"
               >
-                <span className="pe-4">({urNumberFormat.format(sectionIndex + 1)})</span> {section.name}
+                <span className="pe-4">({sectionIndex + 1})</span> {section.name}
               </Link>
             )}
 
@@ -47,7 +46,7 @@ export default async function Book({ params }: Props) {
                 className="text-baseline flex flex-col gap-x-3 gap-y-2 border-b border-dashed border-gray-300 px-4 py-4 text-start leading-[2] sm:flex-row sm:border-b-0"
               >
                 <div className="flex gap-x-3">
-                  <div>({urNumberFormat.format(poemIndex + 1)})</div>
+                  <div>({poemIndex + 1})</div>
                   <div>{poem.name}</div>
                 </div>
 

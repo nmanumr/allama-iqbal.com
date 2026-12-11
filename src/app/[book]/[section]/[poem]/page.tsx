@@ -4,28 +4,85 @@ import { ChevronLeftIcon, ChevronRightIcon } from "@heroicons/react/20/solid";
 import { Metadata } from "next";
 import Link from "next/link";
 
-import type PoemType from "@/assets/content/armaghan-e-hijaz/01/01.json";
 import PatchLocationHash from "@/components/PatchLocationHash";
 import SiteHeader from "@/components/nav/SiteHeader";
-import { findAdjacentPoems, findPoemPosition } from "@/utils/books";
+import { findAdjacentPoems, findPoemEntry, findPoemPosition } from "@/utils/books";
+import { firstLine, firstText, loadPoem } from "@/utils/poem-content";
 
+import type { AdjacentPreview } from "./AdjacentNav";
 import { MobilePoemHeader, ReadingBar } from "./ReadingNav";
-import { TranslationSettingsProvider } from "./TranslationSettings";
+import { type TranslationSettingsInfo, TranslationSettingsProvider } from "./TranslationSettings";
 import { SizeProvider, Stanza } from "./components";
 
 type Props = {
   params: Promise<{ book: string; section: string; poem: string }>;
 };
 
+type AdjacentPoem = ReturnType<typeof findAdjacentPoems>["next"];
+
+/** "حصہ اول ــ 1905 تک" → "حصہ اول": the date range is too long for a chip. */
+function shortSectionName(name: string) {
+  return name.split("ــ")[0].trim();
+}
+
+/** Ghazals have no title in their content file; the index names them by their opening misra. */
+function displayName(bookId: string, sectionId: string, poemId: string, title: string) {
+  return title || findPoemEntry(bookId, sectionId, poemId)?.poem.name || "";
+}
+
+/** Everything the previous/next preview card shows, read from the index and the neighbour's content. */
+async function toPreview(
+  p: AdjacentPoem | null,
+  current: { book: string; section: string },
+): Promise<AdjacentPreview | null> {
+  if (!p) return null;
+
+  const content = await loadPoem(p.book.id, p.section.id, p.id);
+  const untitled = !content.name;
+  const nameAlt = p.nameAlt as { en?: string; romanized?: string } | undefined;
+  const sectionName = p.section.name as string | null | undefined;
+
+  const crossing =
+    p.book.id !== current.book
+      ? { label: "نئی کتاب", name: p.book.name }
+      : p.section.id !== current.section && sectionName
+        ? { label: "نیا حصہ", name: shortSectionName(sectionName) }
+        : undefined;
+
+  return {
+    href: `/${p.book.slug}/${p.section.slug}/${p.slug}`,
+    name: p.name,
+    kind: untitled ? (sectionName?.includes("رباعیات") ? "رباعی" : "غزل") : "نظم",
+    en: untitled ? undefined : nameAlt?.en,
+    couplet: untitled
+      ? firstText(content, "Original")
+          ?.split("\n")
+          .map((line) => line.trim())
+          .filter(Boolean)
+          .slice(0, 2)
+      : undefined,
+    romanized: untitled ? nameAlt?.romanized : undefined,
+    position: findPoemPosition(p.book.id, p.section.id, p.id),
+    crossing,
+  };
+}
+
 export default async function Poem({ params }: Props) {
   const { book, section, poem: poemId } = await params;
 
-  const poem = await import(`../../../../assets/content/${book}/${section}/${poemId}.json`).then(
-    (m) => m.default as typeof PoemType,
-  );
+  const poem = await loadPoem(book, section, poemId);
 
   const { next, prev } = findAdjacentPoems(book, section, poemId);
   const position = findPoemPosition(book, section, poemId);
+  const current = { book, section };
+  const [prevPreview, nextPreview] = await Promise.all([toPreview(prev, current), toPreview(next, current)]);
+  const name = displayName(book, section, poemId, poem.name);
+
+  const translation: TranslationSettingsInfo = {
+    bookLanguage: findPoemEntry(book, section, poemId)?.book.language ?? "ur",
+    urduSample: firstLine(firstText(poem, "Urdu")),
+    englishSample: firstLine(firstText(poem, "English")),
+  };
 
   const bookHref = `/${poem.bookId}`;
   const sectionHref = poem.sectionId ? `/${poem.bookId}#${poem.sectionId}` : bookHref;
@@ -33,7 +90,6 @@ export default async function Poem({ params }: Props) {
     { label: poem.bookName, href: bookHref },
     ...(poem.sectionName ? [{ label: poem.sectionName, href: sectionHref }] : []),
   ];
-  const adjacent = (p: typeof next) => p && { href: `/${p.book.slug}/${p.section.slug}/${p.slug}`, name: p.name };
 
   return (
     <TranslationSettingsProvider>
@@ -45,16 +101,18 @@ export default async function Poem({ params }: Props) {
       <div>
         <SiteHeader hideOnMobile />
         <ReadingBar
-          crumbs={[{ label: "کتب", href: "/" }, ...trail, { label: poem.name || poem.bookName }]}
+          crumbs={[{ label: "کتب", href: "/" }, ...trail, { label: name || poem.bookName }]}
           position={position}
-          prev={adjacent(prev)}
-          next={adjacent(next)}
+          prev={prevPreview}
+          next={nextPreview}
+          translation={translation}
         />
         <MobilePoemHeader
           backHref={sectionHref}
           backLabel={`${poem.bookName} پر واپس`}
-          title={poem.name}
+          title={name}
           crumbs={trail}
+          translation={translation}
         />
         <div className="px-4 py-10 text-center font-nastaliq leading-[2] sm:px-6 md:px-4 lg:px-12" dir="rtl">
           <div
@@ -124,12 +182,11 @@ export default async function Poem({ params }: Props) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { book, section, poem: poemId } = await params;
 
-  const poem = await import(`../../../../assets/content/${book}/${section}/${poemId}.json`).then(
-    (m) => m.default as typeof PoemType,
-  );
+  const poem = await loadPoem(book, section, poemId);
+  const name = displayName(book, section, poemId, poem.name);
 
-  const description = `Explore the profound words of Allama Iqbal in '${poem?.name}' from his book '${poem.bookName}'. Dive deep into his philosophical and poetic genius.`;
-  const title = `${poem?.name} - ${poem.bookName}`;
+  const description = `Explore the profound words of Allama Iqbal in '${name}' from his book '${poem.bookName}'. Dive deep into his philosophical and poetic genius.`;
+  const title = `${name} - ${poem.bookName}`;
 
   return {
     title: `${title} | allama-iqbal.com`,
@@ -145,7 +202,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description,
     },
     authors: { name: "Allama Iqbal" },
-    keywords: `Iqbal, Poetry, ${poem.bookName}, ${poem?.name}, Allama Iqbal Poems, Urdu Poetry, Persian Poetry`,
+    keywords: `Iqbal, Poetry, ${poem.bookName}, ${name}, Allama Iqbal Poems, Urdu Poetry, Persian Poetry`,
     description,
   };
 }

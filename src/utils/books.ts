@@ -87,3 +87,17 @@ export function findPoemPosition(bookId: string, sectionId: string, poemId: stri
 
   return { index, total };
 }
+
+/** The index entry for a poem, with its book and section. Ghazals have no title in their content file;
+ * here their `name` is the opening misra, so this is the place to get a displayable name. */
+export function findPoemEntry(bookId: string, sectionId: string, poemId: string) {
+  for (const book of indexItems) {
+    if (book.id !== bookId) continue;
+    for (const section of book.sections) {
+      if (section.id !== sectionId) continue;
+      const poem = section.poems.find((p) => p.id === poemId);
+      if (poem) return { book, section, poem };
+    }
+  }
+  return null;
+}
