@@ -25,7 +25,10 @@ export default function SuggestionList() {
 
   const clientRect = useMemo(() => suggestionProps?.clientRect?.(), [suggestionProps]);
 
-  const { refs, floatingStyles } = useFloating({
+  const {
+    refs: { setReference, setFloating },
+    floatingStyles,
+  } = useFloating({
     placement: "bottom-end",
     strategy: "fixed",
     whileElementsMounted: autoUpdate,
@@ -48,9 +51,9 @@ export default function SuggestionList() {
 
   useEffect(() => {
     if (clientRect) {
-      refs.setReference({ getBoundingClientRect: () => clientRect });
+      setReference({ getBoundingClientRect: () => clientRect });
     }
-  }, [clientRect]);
+  }, [clientRect, setReference]);
 
   const keydownHandler = useCallback(
     (props: SuggestionKeyDownProps) => {
@@ -89,7 +92,7 @@ export default function SuggestionList() {
 
   // Rendered into <body> so the list escapes the search box's stacking and overflow.
   return createPortal(
-    <div ref={refs.setFloating} style={{ ...floatingStyles }} tabIndex={0} className="z-50 w-48">
+    <div ref={setFloating} style={{ ...floatingStyles }} tabIndex={0} className="z-50 w-48">
       <ul dir="rtl" data-suggestions-el="" className="rounded-lg border border-gray-200 bg-white py-1 shadow-lg">
         {items.map((item, index) => (
           <li
