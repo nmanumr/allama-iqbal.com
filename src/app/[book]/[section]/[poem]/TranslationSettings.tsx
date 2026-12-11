@@ -91,7 +91,7 @@ function SettingRow({
             dir="ltr"
             lang="en"
             className={clsx(
-              "text-right font-serif-en font-medium leading-normal text-gray-900",
+              "text-right font-serif-en leading-normal font-medium text-gray-900",
               sheet ? "text-base" : "text-sm",
             )}
           >
@@ -127,7 +127,7 @@ function SettingRow({
         checked={checked}
         onCheckedChange={onCheckedChange}
         className={clsx(
-          "relative shrink-0 rounded-full bg-gray-300 transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:ring-offset-2 data-[checked]:bg-gray-900 motion-reduce:transition-none",
+          "relative shrink-0 rounded-full bg-gray-300 transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:ring-offset-2 focus-visible:outline-hidden data-checked:bg-gray-900 motion-reduce:transition-none",
           sheet ? "h-[30px] w-[50px]" : "h-[22px] w-[38px]",
         )}
       >
@@ -135,7 +135,7 @@ function SettingRow({
         <Switch.Thumb
           className={clsx(
             "absolute top-[3px] rounded-full bg-white shadow-[0_1px_2px_rgba(0,0,0,0.2)] transition-[right] duration-150 motion-reduce:transition-none",
-            sheet ? "right-[3px] size-6 data-[checked]:right-[23px]" : "right-[3px] size-4 data-[checked]:right-[19px]",
+            sheet ? "right-[3px] size-6 data-checked:right-[23px]" : "right-[3px] size-4 data-checked:right-[19px]",
           )}
         />
       </Switch.Root>
@@ -171,7 +171,7 @@ function SettingsRows({ info, size }: { info: TranslationSettingsInfo; size: "po
       <p
         className={clsx(
           "text-xs leading-[1.8] text-gray-400",
-          size === "popover" ? "mx-1.5 mt-1 border-t border-gray-100 px-1.5 pb-1 pt-2" : "mt-2",
+          size === "popover" ? "mx-1.5 mt-1 border-t border-gray-100 px-1.5 pt-2 pb-1" : "mt-2",
         )}
       >
         {footer}
@@ -181,7 +181,7 @@ function SettingsRows({ info, size }: { info: TranslationSettingsInfo; size: "po
 }
 
 const TRIGGER_CLASS =
-  "flex size-10 shrink-0 items-center justify-center rounded-lg text-gray-700 hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 data-[popup-open]:bg-gray-200 data-[popup-open]:text-gray-900";
+  "flex size-10 shrink-0 items-center justify-center rounded-lg text-gray-700 hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-gray-400 data-popup-open:bg-gray-200 data-popup-open:text-gray-900";
 
 function TriggerIcon() {
   return <LanguageIcon aria-hidden strokeWidth={1.6} className="size-[22px]" />;
@@ -205,19 +205,19 @@ export function TranslationSettings({
           <TriggerIcon />
         </Drawer.Trigger>
         <Drawer.Portal>
-          <Drawer.Backdrop className="fixed inset-0 bg-gray-900 opacity-[calc(0.35*(1-var(--drawer-swipe-progress,0)))] transition-opacity duration-[400ms] ease-[cubic-bezier(0.32,0.72,0,1)] data-[ending-style]:opacity-0 data-[starting-style]:opacity-0 data-[swiping]:duration-0" />
+          <Drawer.Backdrop className="fixed inset-0 bg-gray-900 opacity-[calc(0.35*(1-var(--drawer-swipe-progress,0)))] transition-opacity duration-400 ease-[cubic-bezier(0.32,0.72,0,1)] data-ending-style:opacity-0 data-starting-style:opacity-0 data-swiping:duration-0" />
           <Drawer.Viewport className="fixed inset-0 flex items-end justify-center">
             <Drawer.Popup
               dir="rtl"
-              className="w-full max-w-lg rounded-t-[18px] bg-white px-5 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] pt-2 font-mehr-nastaliq shadow-[0_-8px_24px_rgba(0,0,0,0.12)] outline-none transition-transform duration-[400ms] ease-[cubic-bezier(0.32,0.72,0,1)] [transform:translateY(var(--drawer-swipe-movement-y,0px))] data-[swiping]:select-none data-[swiping]:duration-0 data-[ending-style]:[transform:translateY(100%)] data-[starting-style]:[transform:translateY(100%)]"
+              className="w-full max-w-lg transform-[translateY(var(--drawer-swipe-movement-y,0px))] rounded-t-[18px] bg-white px-5 pt-2 pb-[calc(1.25rem+env(safe-area-inset-bottom,0px))] font-mehr-nastaliq shadow-[0_-8px_24px_rgba(0,0,0,0.12)] outline-hidden transition-transform duration-400 ease-[cubic-bezier(0.32,0.72,0,1)] data-ending-style:transform-[translateY(100%)] data-starting-style:transform-[translateY(100%)] data-swiping:duration-0 data-swiping:select-none"
             >
               <div aria-hidden className="mx-auto mb-2 h-[5px] w-9 rounded-full bg-gray-300" />
               <Drawer.Content>
                 <div className="flex items-center justify-between">
-                  <Drawer.Title className="text-lg font-normal leading-[1.8]">{TITLE}</Drawer.Title>
+                  <Drawer.Title className="text-lg leading-[1.8] font-normal">{TITLE}</Drawer.Title>
                   <Drawer.Close
                     aria-label="بند کریں"
-                    className="-ml-2.5 flex size-11 items-center justify-center rounded-lg text-gray-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400"
+                    className="-ml-2.5 flex size-11 items-center justify-center rounded-lg text-gray-500 focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:outline-hidden"
                   >
                     <XMarkIcon aria-hidden className="size-[22px]" strokeWidth={1.8} />
                   </Drawer.Close>
@@ -247,9 +247,9 @@ export function TranslationSettings({
         >
           <Popover.Popup
             dir="rtl"
-            className="w-80 origin-[var(--transform-origin)] rounded-[14px] border border-gray-200 bg-white p-1.5 text-right font-mehr-nastaliq shadow-[0_12px_32px_-8px_rgba(17,24,39,0.18),0_2px_6px_rgba(17,24,39,0.06)] outline-none transition-[transform,opacity] duration-150 ease-out data-[ending-style]:scale-[0.98] data-[starting-style]:scale-[0.98] data-[ending-style]:opacity-0 data-[starting-style]:opacity-0 motion-reduce:transition-none"
+            className="w-80 origin-(--transform-origin) rounded-[14px] border border-gray-200 bg-white p-1.5 text-right font-mehr-nastaliq shadow-[0_12px_32px_-8px_rgba(17,24,39,0.18),0_2px_6px_rgba(17,24,39,0.06)] outline-hidden transition-[scale,opacity] duration-150 ease-out data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-starting-style:scale-[0.98] data-starting-style:opacity-0 motion-reduce:transition-none"
           >
-            <Popover.Title className="px-3 pb-0.5 pt-1.5 text-base font-normal leading-[1.8] text-gray-900">
+            <Popover.Title className="px-3 pt-1.5 pb-0.5 text-base leading-[1.8] font-normal text-gray-900">
               {TITLE}
             </Popover.Title>
             <SettingsRows info={info} size="popover" />

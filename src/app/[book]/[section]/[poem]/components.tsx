@@ -28,12 +28,12 @@ export function Stanza({ para }: { para: (typeof PoemType)["Para"][0] }) {
           </div>
         )}
         {(para as any)["name-ur"] && (
-          <div dir="rtl" className="whitespace-pre-wrap text-base leading-[2.2]">
+          <div dir="rtl" className="text-base leading-[2.2] whitespace-pre-wrap">
             {(para as any)["name-ur"]}
           </div>
         )}
         {(para as any)["name-en"] && (
-          <div dir="ltr" className="mx-auto max-w-screen-lg whitespace-pre-wrap font-serif-en text-base">
+          <div dir="ltr" className="mx-auto max-w-(--breakpoint-lg) font-serif-en text-base whitespace-pre-wrap">
             {(para as any)["name-en"]}
           </div>
         )}
@@ -63,7 +63,7 @@ export function Stanza({ para }: { para: (typeof PoemType)["Para"][0] }) {
                 {id && (
                   <Link
                     href={`#cplt${id}`}
-                    className="absolute inset-y-0 -start-2 hidden items-center font-serif-en text-xl font-black text-gray-200 transition hover:text-gray-400 sm:flex"
+                    className="absolute inset-y-0 -inset-s-2 hidden items-center font-serif-en text-xl font-black text-gray-200 transition hover:text-gray-400 sm:flex"
                   >
                     {id}
                   </Link>
@@ -80,12 +80,12 @@ export function Stanza({ para }: { para: (typeof PoemType)["Para"][0] }) {
               {(en || ur) && (
                 <div className="col-span-3 mt-4 flex-col justify-center gap-y-0.5 text-center lg:mt-0 lg:flex">
                   {ur && (
-                    <div className="whitespace-pre-line text-start font-mehr-nastaliq text-xl leading-[2]" dir="rtl">
+                    <div className="text-start font-mehr-nastaliq text-xl leading-loose whitespace-pre-line" dir="rtl">
                       {urduText}
                     </div>
                   )}
                   {en && (
-                    <div className="whitespace-pre-line text-start font-serif-en text-sm" dir="ltr">
+                    <div className="text-start font-serif-en text-sm whitespace-pre-line" dir="ltr">
                       {englishText}
                     </div>
                   )}
@@ -113,7 +113,7 @@ export function Verse({ content }: { content: string }) {
       }}
       key={sizeContext?.fontsLoaded ? "pending" : "loaded"}
       style={{ minWidth: sizeContext?.maxSize ? `${sizeContext?.maxSize}px` : undefined }}
-      className={"inline-block w-fit whitespace-nowrap leading-[1.8] [text-align-last:justify]"}
+      className={"inline-block w-fit leading-[1.8] whitespace-nowrap [text-align-last:justify]"}
     >
       {content}
     </div>

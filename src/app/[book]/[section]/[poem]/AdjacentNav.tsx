@@ -26,17 +26,17 @@ export interface AdjacentPreview {
   crossing?: { label: string; name: string };
 }
 
-const FOCUS_RING = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400";
+const FOCUS_RING = "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-gray-400";
 const ICON_BOX = "flex size-10 items-center justify-center rounded-lg";
 
 /** Mehr inks ~0.2em above its line box's centre; this lowers Urdu words to sit level with what's beside them. */
 const NUDGE = "inline-block translate-y-[0.2em]";
 
 const POPUP_MOTION =
-  "origin-[var(--transform-origin)] transition-[transform,opacity] duration-150 ease-out data-[ending-style]:scale-[0.98] data-[ending-style]:opacity-0 data-[starting-style]:scale-[0.98] data-[starting-style]:opacity-0 motion-reduce:transition-none";
+  "origin-(--transform-origin) transition-[scale,opacity] duration-150 ease-out data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-starting-style:scale-[0.98] data-starting-style:opacity-0 motion-reduce:transition-none";
 
 /** The card's glide between the two arrows: same curve and length as Base UI's "animating the preview card" demo. */
-const GLIDE = "duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
+const GLIDE = "duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
 
 /**
  * Old and new content slide past each other in the direction the pointer moved. The page is RTL, so moving
@@ -44,12 +44,12 @@ const GLIDE = "duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce
  */
 const VIEWPORT_MOTION = clsx(
   "relative h-full w-full overflow-clip rounded-[11px]",
-  "[&>[data-current]]:w-[var(--popup-width)] [&>[data-previous]]:w-[var(--popup-width)]",
-  "[&>*]:translate-x-0 [&>*]:opacity-100 [&>*]:transition-[transform,opacity] [&>*]:duration-[350ms,175ms] [&>*]:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:[&>*]:transition-none",
-  "[&[data-activation-direction~=left]>[data-current][data-starting-style]]:-translate-x-[30%] [&[data-activation-direction~=left]>[data-current][data-starting-style]]:opacity-0",
+  "*:data-current:w-(--popup-width) *:data-previous:w-(--popup-width)",
+  "*:translate-x-0 *:opacity-100 *:transition-[translate,opacity] *:duration-[350ms,175ms] *:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:*:transition-none",
+  "[&[data-activation-direction~=left]>[data-current][data-starting-style]]:translate-x-[-30%] [&[data-activation-direction~=left]>[data-current][data-starting-style]]:opacity-0",
   "[&[data-activation-direction~=right]>[data-current][data-starting-style]]:translate-x-[30%] [&[data-activation-direction~=right]>[data-current][data-starting-style]]:opacity-0",
   "[&[data-activation-direction~=left]>[data-previous][data-ending-style]]:translate-x-[30%] [&[data-activation-direction~=left]>[data-previous][data-ending-style]]:opacity-0",
-  "[&[data-activation-direction~=right]>[data-previous][data-ending-style]]:-translate-x-[30%] [&[data-activation-direction~=right]>[data-previous][data-ending-style]]:opacity-0",
+  "[&[data-activation-direction~=right]>[data-previous][data-ending-style]]:translate-x-[-30%] [&[data-activation-direction~=right]>[data-previous][data-ending-style]]:opacity-0",
 );
 
 type CardPayload = { poem: AdjacentPreview; direction: "prev" | "next" };
@@ -64,11 +64,11 @@ function CardBody({ poem, direction }: { poem: AdjacentPreview; direction: "prev
 
   return (
     <>
-      <div className="flex items-center gap-1.5 whitespace-nowrap text-xs leading-[1.8] text-gray-500">
+      <div className="flex items-center gap-1.5 text-xs leading-[1.8] whitespace-nowrap text-gray-500">
         <span className={NUDGE}>{label}</span>
         <span aria-hidden>·</span>
         {poem.crossing ? (
-          <span className="-mx-1 max-w-[12rem] truncate rounded-full bg-emerald-50 px-2 text-emerald-700">
+          <span className="-mx-1 max-w-48 truncate rounded-full bg-emerald-50 px-2 text-emerald-700">
             <span className={NUDGE}>
               {poem.crossing.label}: {poem.crossing.name}
             </span>
@@ -154,7 +154,7 @@ function AdjacentButton({
               dir="rtl"
               className={clsx(
                 // Equal padding; the nudge on the text balances Mehr's high ink (see NUDGE).
-                "whitespace-nowrap rounded-lg bg-gray-900 px-3 py-[5px] font-mehr-nastaliq text-[13px] leading-[2.2] text-white",
+                "rounded-lg bg-gray-900 px-3 py-[5px] font-mehr-nastaliq text-[13px] leading-[2.2] whitespace-nowrap text-white",
                 POPUP_MOTION,
               )}
             >
@@ -178,7 +178,7 @@ function AdjacentButton({
       className={clsx(
         ICON_BOX,
         FOCUS_RING,
-        "text-gray-700 hover:bg-gray-100 hover:text-gray-900 data-[popup-open]:bg-gray-200 data-[popup-open]:text-gray-900",
+        "text-gray-700 hover:bg-gray-100 hover:text-gray-900 data-popup-open:bg-gray-200 data-popup-open:text-gray-900",
       )}
     >
       <Icon aria-hidden className="size-[18px]" strokeWidth={1.8} />
@@ -199,17 +199,17 @@ function AdjacentCard({ handle }: { handle: CardHandle }) {
             sideOffset={8}
             collisionPadding={12}
             className={clsx(
-              "z-50 h-[var(--positioner-height)] w-[var(--positioner-width)] max-w-[var(--available-width)] transition-[top,left,right,bottom,transform]",
+              "z-50 h-(--positioner-height) w-(--positioner-width) max-w-(--available-width) transition-[top,left,right,bottom,transform]",
               GLIDE,
             )}
           >
             <PreviewCard.Popup
               dir="rtl"
               className={clsx(
-                "relative h-[var(--popup-height,auto)] w-[var(--popup-width,auto)] rounded-xl border border-gray-200 bg-white font-mehr-nastaliq shadow-[0_12px_32px_-8px_rgba(17,24,39,0.16),0_2px_6px_rgba(17,24,39,0.06)]",
+                "relative h-(--popup-height,auto) w-(--popup-width,auto) rounded-xl border border-gray-200 bg-white font-mehr-nastaliq shadow-[0_12px_32px_-8px_rgba(17,24,39,0.16),0_2px_6px_rgba(17,24,39,0.06)]",
                 // Size glides with the position; opening and closing stay quick.
-                "origin-[var(--transform-origin)] transition-[width,height,transform,opacity] duration-[350ms,350ms,150ms,150ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
-                "data-[ending-style]:scale-[0.98] data-[starting-style]:scale-[0.98] data-[ending-style]:opacity-0 data-[starting-style]:opacity-0",
+                "origin-(--transform-origin) transition-[width,height,scale,opacity] duration-[350ms,350ms,150ms,150ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+                "data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-starting-style:scale-[0.98] data-starting-style:opacity-0",
               )}
             >
               <PreviewCard.Viewport className={VIEWPORT_MOTION}>
@@ -217,7 +217,7 @@ function AdjacentCard({ handle }: { handle: CardHandle }) {
                   <Link
                     href={payload.poem.href}
                     tabIndex={-1}
-                    className="block w-[17rem] px-4 pb-3.5 pt-3 text-right hover:bg-gray-50"
+                    className="block w-68 px-4 pt-3 pb-3.5 text-right hover:bg-gray-50"
                   >
                     <CardBody poem={payload.poem} direction={payload.direction} />
                   </Link>

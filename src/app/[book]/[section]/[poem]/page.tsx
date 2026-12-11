@@ -114,12 +114,12 @@ export default async function Poem({ params }: Props) {
           crumbs={trail}
           translation={translation}
         />
-        <div className="px-4 py-10 text-center font-nastaliq leading-[2] sm:px-6 md:px-4 lg:px-12" dir="rtl">
+        <div className="px-4 py-10 text-center font-nastaliq leading-loose sm:px-6 md:px-4 lg:px-12" dir="rtl">
           <div
             dir="rtl"
-            className="mx-auto mb-10 w-full max-w-6xl whitespace-pre-wrap text-center font-nastaliq leading-[2]"
+            className="mx-auto mb-10 w-full max-w-6xl text-center font-nastaliq leading-loose whitespace-pre-wrap"
           >
-            {poem.name && <h1 className="text-4xl font-normal leading-[2]">{poem.name}</h1>}
+            {poem.name && <h1 className="text-4xl leading-loose font-normal">{poem.name}</h1>}
             {(poem as any)["name-ur"] && (
               <div dir="rtl" className="leading-[2.2]">
                 {(poem as any)["name-ur"]}
@@ -132,7 +132,7 @@ export default async function Poem({ params }: Props) {
             )}
           </div>
 
-          <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-center font-nastaliq leading-[2.2] @container">
+          <div className="@container mx-auto flex w-full max-w-6xl flex-col items-center justify-center font-nastaliq leading-[2.2]">
             {poem.Para.map((para) => (
               <SizeProvider key={para.id}>
                 <Stanza para={para} />

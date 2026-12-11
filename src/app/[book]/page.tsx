@@ -22,7 +22,7 @@ export default async function Book({ params }: Props) {
     <>
       <SiteHeader />
       <div
-        className="mx-auto px-4 pb-10 text-center font-nastaliq leading-[2] sm:px-6 md:max-w-2xl md:px-4 lg:max-w-4xl lg:px-12"
+        className="mx-auto px-4 pb-10 text-center font-nastaliq leading-loose sm:px-6 md:max-w-2xl md:px-4 lg:max-w-4xl lg:px-12"
         dir="rtl"
       >
         <div className="my-20 text-4xl">
@@ -43,7 +43,7 @@ export default async function Book({ params }: Props) {
               <Link
                 key={poem.id}
                 href={`/${book.slug}/${section.slug}/${poem.slug}`}
-                className="text-baseline flex flex-col gap-x-3 gap-y-2 border-b border-dashed border-gray-300 px-4 py-4 text-start leading-[2] sm:flex-row sm:border-b-0"
+                className="text-baseline flex flex-col gap-x-3 gap-y-2 border-b border-dashed border-gray-300 px-4 py-4 text-start leading-loose sm:flex-row sm:border-b-0"
               >
                 <div className="flex gap-x-3">
                   <div className="font-serif-en">({poemIndex + 1})</div>

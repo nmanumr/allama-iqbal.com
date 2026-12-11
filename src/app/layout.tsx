@@ -26,13 +26,13 @@ export const viewport: Viewport = {
 };
 
 const font = Noto_Nastaliq_Urdu({
-  variable: "--font-nastaliq",
+  variable: "--font-noto-nastaliq",
   subsets: ["arabic"],
 });
 
 /** All Latin text (English titles, translations, numbers) is Literata, upright: `font-serif-en`. No sans anywhere. */
 const serifEn = Literata({
-  variable: "--font-serif-en",
+  variable: "--font-literata",
   subsets: ["latin"],
 });
 

@@ -113,13 +113,13 @@ function highlighted(hit: SearchHit<SearchHitItem>, attribute: "content" | "poem
   return value ? highlightNodes(value) : [fallback];
 }
 
-const FOCUS_RING = "rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-700/40";
+const FOCUS_RING = "rounded-xs focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-green-700/40";
 const RESULT_ROW =
-  "group relative border-b border-[#EFEDE8] px-4 py-3.5 font-mehr-nastaliq transition-colors duration-[120ms] last:border-b-0 hover:bg-[#FAFAF8] motion-reduce:transition-none";
+  "group relative border-b border-[#EFEDE8] px-4 py-3.5 font-mehr-nastaliq transition-colors duration-120 last:border-b-0 hover:bg-[#FAFAF8] motion-reduce:transition-none";
 // Stretches the result's own link across the whole row, so the hover band and the hit target match.
 // Source links sit above it on their own stacking layer and stay independently clickable.
 const STRETCHED_LINK = `block text-2xl leading-[1.9] after:absolute after:inset-0 after:content-[''] ${FOCUS_RING}`;
-const SOURCE_LINK = `whitespace-nowrap transition-colors duration-[120ms] hover:text-green-700 motion-reduce:transition-none ${FOCUS_RING}`;
+const SOURCE_LINK = `whitespace-nowrap transition-colors duration-120 hover:text-green-700 motion-reduce:transition-none ${FOCUS_RING}`;
 
 /** Where the hit comes from: quiet, small, and always on its own edge of the row. */
 function ResultSource({
@@ -140,7 +140,7 @@ function ResultSource({
   showPoem?: boolean;
 }) {
   return (
-    <div className="relative z-10 flex w-fit items-center gap-x-1.5 text-[13px] leading-[1.6] text-[#9A9A9A] transition-colors duration-[120ms] group-hover:text-[#6B6B6B] motion-reduce:transition-none">
+    <div className="relative z-10 flex w-fit items-center gap-x-1.5 text-[13px] leading-[1.6] text-[#9A9A9A] transition-colors duration-120 group-hover:text-[#6B6B6B] motion-reduce:transition-none">
       <Link className={SOURCE_LINK} href={`/${bookId}`}>
         {bookName}
       </Link>
@@ -169,7 +169,7 @@ function ResultSource({
  * justification, both of which are column-alignment devices that misbehave in a results list.
  */
 function VerseLine({ children }: { children: ReactNode }) {
-  return <div className="[text-wrap:balance]">{children}</div>;
+  return <div className="text-balance">{children}</div>;
 }
 
 function PoemSearchResult({ hit }: { hit: SearchHit<SearchHitItem> }) {
@@ -270,7 +270,7 @@ function HitSection({
       ))}
       {!isLastPage && (
         <button
-          className={`px-4 pt-4 text-[13px] text-[#9A9A9A] transition-colors duration-[120ms] hover:text-green-700 motion-reduce:transition-none ${FOCUS_RING}`}
+          className={`px-4 pt-4 text-[13px] text-[#9A9A9A] transition-colors duration-120 hover:text-green-700 motion-reduce:transition-none ${FOCUS_RING}`}
           onClick={showMore}
           type="button"
         >

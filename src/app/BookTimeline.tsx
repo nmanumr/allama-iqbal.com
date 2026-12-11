@@ -8,7 +8,7 @@ import Link from "next/link";
 /** Mehr inks ~0.2em above its line box's centre; this lowers Urdu words to sit level with what's beside them. */
 const NUDGE = "inline-block translate-y-[0.2em]";
 
-const FOCUS_RING = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400";
+const FOCUS_RING = "focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-gray-400";
 
 export interface TimelineBook {
   id: string;
@@ -28,7 +28,7 @@ function LanguagePill({ language }: { language: TimelineBook["language"] }) {
   return (
     <span
       className={clsx(
-        "shrink-0 rounded-full px-2.5 text-[13px] leading-[2]",
+        "shrink-0 rounded-full px-2.5 text-[13px] leading-loose",
         language === "ur" ? "bg-emerald-50 text-emerald-700" : "bg-gray-100 text-gray-600",
       )}
     >
@@ -72,13 +72,13 @@ export default function BookTimeline({ books }: { books: TimelineBook[] }) {
                 className={clsx(
                   "flex min-h-10 items-center justify-center rounded-[9px] px-3.5 text-[15px] leading-[1.8]",
                   FOCUS_RING,
-                  active ? "bg-white text-gray-900 shadow-sm" : "text-gray-600 hover:text-gray-900",
+                  active ? "bg-white text-gray-900 shadow-xs" : "text-gray-600 hover:text-gray-900",
                 )}
               >
                 {/* Label and count share a baseline; the pair is nudged together (see NUDGE). */}
                 <span className="inline-flex translate-y-[0.2em] items-baseline gap-1.5">
                   <span>{tab.label}</span>
-                  <span className="font-serif-en text-xs tabular-nums leading-none text-gray-500">{tab.count}</span>
+                  <span className="font-serif-en text-xs leading-none text-gray-500 tabular-nums">{tab.count}</span>
                 </span>
               </button>
             );
@@ -108,7 +108,7 @@ export default function BookTimeline({ books }: { books: TimelineBook[] }) {
                   <span
                     dir="ltr"
                     className={clsx(
-                      "font-serif-en text-sm font-medium tabular-nums text-gray-900 sm:w-[52px] sm:shrink-0 sm:pt-3 sm:text-[17px]",
+                      "font-serif-en text-sm font-medium text-gray-900 tabular-nums sm:w-[52px] sm:shrink-0 sm:pt-3 sm:text-[17px] sm:leading-5",
                       // Desktop has a year column, so a repeat fades; phones keep it beside the pill.
                       repeatYear && "sm:text-gray-300",
                     )}
@@ -135,7 +135,7 @@ export default function BookTimeline({ books }: { books: TimelineBook[] }) {
                 </span>
 
                 <span className="hidden shrink-0 items-center gap-3 pt-2.5 sm:flex">
-                  <span dir="ltr" className="font-serif-en text-[13px] tabular-nums text-gray-500">
+                  <span dir="ltr" className="font-serif-en text-[13px] text-gray-500 tabular-nums">
                     {book.poemCount} poems
                   </span>
                   <LanguagePill language={book.language} />

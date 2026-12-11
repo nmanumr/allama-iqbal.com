@@ -75,7 +75,7 @@ export default function SearchBox() {
       {editor?.isInitialized && (
         <>
           {/* Inset 5px from the box's outer edge (1px border + 4px), the same as its gap above and below. */}
-          <div className="absolute inset-y-0 end-[5px] z-10 flex items-center">
+          <div className="absolute inset-y-0 inset-e-[5px] z-10 flex items-center">
             <Select.Root
               items={TRANSLITERATION_LANGUAGES}
               value={transLang}
@@ -83,7 +83,7 @@ export default function SearchBox() {
             >
               <Select.Trigger
                 aria-label="رومن حروف کی زبان"
-                className="flex h-9 items-center gap-1 rounded-lg bg-gray-100 pe-2 ps-2.5 font-mehr-nastaliq text-sm leading-[1.8] text-gray-900 hover:bg-gray-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 data-[popup-open]:bg-gray-200"
+                className="flex h-9 items-center gap-1 rounded-lg bg-gray-100 ps-2.5 pe-2 font-mehr-nastaliq text-sm leading-[1.8] text-gray-900 hover:bg-gray-200 focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:outline-hidden data-popup-open:bg-gray-200"
               >
                 <Select.Value className={NUDGE} />
                 <Select.Icon>
@@ -102,10 +102,10 @@ export default function SearchBox() {
                 >
                   <Select.Popup
                     dir="rtl"
-                    className="w-72 origin-[var(--transform-origin)] rounded-xl border border-gray-200 bg-white p-1.5 font-mehr-nastaliq shadow-[0_12px_32px_-8px_rgba(17,24,39,0.16),0_2px_6px_rgba(17,24,39,0.06)] outline-none transition-[transform,opacity] duration-150 ease-out data-[ending-style]:scale-[0.98] data-[starting-style]:scale-[0.98] data-[ending-style]:opacity-0 data-[starting-style]:opacity-0 motion-reduce:transition-none"
+                    className="w-72 origin-(--transform-origin) rounded-xl border border-gray-200 bg-white p-1.5 font-mehr-nastaliq shadow-[0_12px_32px_-8px_rgba(17,24,39,0.16),0_2px_6px_rgba(17,24,39,0.06)] outline-hidden transition-[scale,opacity] duration-150 ease-out data-ending-style:scale-[0.98] data-ending-style:opacity-0 data-starting-style:scale-[0.98] data-starting-style:opacity-0 motion-reduce:transition-none"
                   >
                     <Select.Group>
-                      <Select.GroupLabel className="px-2.5 pb-1.5 pt-2">
+                      <Select.GroupLabel className="px-2.5 pt-2 pb-1.5">
                         <span className="block text-sm leading-[1.8] text-gray-900">
                           <span className={NUDGE}>رومن حروف میں لکھیں</span>
                         </span>
@@ -119,7 +119,7 @@ export default function SearchBox() {
                           <Select.Item
                             key={value}
                             value={value}
-                            className="flex min-h-[52px] cursor-default select-none items-center gap-2.5 rounded-lg px-2.5 py-1 outline-none data-[highlighted]:bg-gray-50 data-[selected]:bg-gray-100"
+                            className="flex min-h-[52px] cursor-default items-center gap-2.5 rounded-lg px-2.5 py-1 outline-hidden select-none data-highlighted:bg-gray-50 data-selected:bg-gray-100"
                           >
                             <span className="flex flex-1 flex-col">
                               <Select.ItemText className="text-base leading-[1.8] text-gray-900">
@@ -150,7 +150,7 @@ export default function SearchBox() {
       )}
 
       {/* Same spot as the icon in the home page's search link: its 1px border plus 14px (16px from sm) padding. */}
-      <div className="pointer-events-none absolute inset-y-0 start-[15px] z-10 flex items-center text-gray-500 sm:start-[17px]">
+      <div className="pointer-events-none absolute inset-y-0 inset-s-[15px] z-10 flex items-center text-gray-500 sm:inset-s-[17px]">
         <MagnifyingGlassIcon aria-hidden className="size-5" strokeWidth={1.7} />
       </div>
 
@@ -158,7 +158,7 @@ export default function SearchBox() {
       {!editor?.isInitialized && (
         <div
           aria-hidden
-          className="rounded-xl border border-gray-200 py-2 pe-[88px] ps-[46px] text-base leading-[1.8] text-gray-500 sm:ps-12"
+          className="rounded-xl border border-gray-200 py-2 ps-[46px] pe-[88px] text-base leading-[1.8] text-gray-500 sm:ps-12"
         >
           <span className="inline-block translate-y-[0.2em]">{inputValue || SEARCH_PLACEHOLDER}</span>
         </div>

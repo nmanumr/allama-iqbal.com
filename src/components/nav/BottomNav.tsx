@@ -59,7 +59,7 @@ export default function BottomNav() {
         aria-label="Main"
         dir="rtl"
         className={clsx(
-          "safe-px fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white pb-[env(safe-area-inset-bottom)] [-webkit-tap-highlight-color:transparent] md:hidden",
+          "fixed inset-x-0 bottom-0 z-40 border-t border-gray-200 bg-white safe-px pb-[env(safe-area-inset-bottom)] [-webkit-tap-highlight-color:transparent] md:hidden",
           typing && "hidden",
         )}
       >
@@ -69,7 +69,7 @@ export default function BottomNav() {
             aria-label="تلاش"
             aria-current={active ? "page" : undefined}
             className={clsx(
-              "relative flex min-w-16 items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gray-400",
+              "relative flex min-w-16 items-center justify-center focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:outline-hidden focus-visible:ring-inset",
               active ? "text-gray-900" : "text-gray-500",
             )}
           >

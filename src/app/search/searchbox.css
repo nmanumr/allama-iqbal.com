@@ -1,3 +1,5 @@
+@reference "../globals.css";
+
 /*
  * Matches the home page's search link (src/app/page.tsx) to the pixel, so moving between the two
  * pages doesn't shift the box: 1px gray-200 border, 12px radius, 16px Mehr at line-height 1.8, and

@@ -33,7 +33,7 @@ export default function SearchNavLink() {
       title="تلاش"
       aria-current={active ? "page" : undefined}
       className={clsx(
-        "relative flex size-11 shrink-0 items-center justify-center rounded-[10px] hover:bg-gray-100 hover:text-gray-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400",
+        "relative flex size-11 shrink-0 items-center justify-center rounded-[10px] hover:bg-gray-100 hover:text-gray-900 focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:outline-hidden",
         active ? "text-gray-900" : "text-gray-500",
       )}
     >
