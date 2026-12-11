@@ -5,7 +5,7 @@ import Link from "next/link";
 
 import SearchNavLink from "@/components/nav/SearchNavLink";
 
-import { AdjacentButton, type AdjacentPreview } from "./AdjacentNav";
+import { AdjacentNav, type AdjacentPreview } from "./AdjacentNav";
 import { TranslationSettings, type TranslationSettingsInfo } from "./TranslationSettings";
 
 type Crumb = { label: string; href?: string };
@@ -70,8 +70,7 @@ export function ReadingBar({
               <span className="font-serif-en text-xs tabular-nums">{position.total}</span>
             </span>
           )}
-          <AdjacentButton poem={prev} direction="prev" />
-          <AdjacentButton poem={next} direction="next" />
+          <AdjacentNav prev={prev} next={next} />
           <span aria-hidden className="mx-1.5 h-5 w-px bg-gray-300" />
           <TranslationSettings info={translation} variant="popover" />
         </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import clsx from "clsx";
+import { useState } from "react";
 
 import { PreviewCard } from "@base-ui/react/preview-card";
 import { Tooltip } from "@base-ui/react/tooltip";
@@ -33,6 +34,26 @@ const NUDGE = "inline-block translate-y-[0.2em]";
 
 const POPUP_MOTION =
   "origin-[var(--transform-origin)] transition-[transform,opacity] duration-150 ease-out data-[ending-style]:scale-[0.98] data-[ending-style]:opacity-0 data-[starting-style]:scale-[0.98] data-[starting-style]:opacity-0 motion-reduce:transition-none";
+
+/** The card's glide between the two arrows: same curve and length as Base UI's "animating the preview card" demo. */
+const GLIDE = "duration-[350ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
+
+/**
+ * Old and new content slide past each other in the direction the pointer moved. The page is RTL, so moving
+ * from the previous arrow (right) to the next one (left) is a leftward move.
+ */
+const VIEWPORT_MOTION = clsx(
+  "relative h-full w-full overflow-clip rounded-[11px]",
+  "[&>[data-current]]:w-[var(--popup-width)] [&>[data-previous]]:w-[var(--popup-width)]",
+  "[&>*]:translate-x-0 [&>*]:opacity-100 [&>*]:transition-[transform,opacity] [&>*]:duration-[350ms,175ms] [&>*]:ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:[&>*]:transition-none",
+  "[&[data-activation-direction~=left]>[data-current][data-starting-style]]:-translate-x-[30%] [&[data-activation-direction~=left]>[data-current][data-starting-style]]:opacity-0",
+  "[&[data-activation-direction~=right]>[data-current][data-starting-style]]:translate-x-[30%] [&[data-activation-direction~=right]>[data-current][data-starting-style]]:opacity-0",
+  "[&[data-activation-direction~=left]>[data-previous][data-ending-style]]:translate-x-[30%] [&[data-activation-direction~=left]>[data-previous][data-ending-style]]:opacity-0",
+  "[&[data-activation-direction~=right]>[data-previous][data-ending-style]]:-translate-x-[30%] [&[data-activation-direction~=right]>[data-previous][data-ending-style]]:opacity-0",
+);
+
+type CardPayload = { poem: AdjacentPreview; direction: "prev" | "next" };
+type CardHandle = PreviewCard.Handle<CardPayload>;
 
 function Num({ children }: { children: number }) {
   return <span className="font-serif-en text-[11px] tabular-nums">{children}</span>;
@@ -85,11 +106,35 @@ function CardBody({ poem, direction }: { poem: AdjacentPreview; direction: "prev
 }
 
 /**
- * One reading-bar arrow. With a poem behind it, hovering (or focusing) the arrow opens a preview card
- * that names the poem; the card is a link too. With none, the arrow is pale and a tooltip says why.
+ * The reading bar's previous/next arrows. Both share one preview card, so once it is open, moving to the
+ * other arrow swaps it over at once, and the card glides, resizes and slides its content across.
+ */
+export function AdjacentNav({ prev, next }: { prev: AdjacentPreview | null; next: AdjacentPreview | null }) {
+  const [handle] = useState(() => PreviewCard.createHandle<CardPayload>());
+
+  return (
+    <>
+      <AdjacentButton poem={prev} direction="prev" handle={handle} />
+      <AdjacentButton poem={next} direction="next" handle={handle} />
+      <AdjacentCard handle={handle} />
+    </>
+  );
+}
+
+/**
+ * One reading-bar arrow. With a poem behind it, hovering (or focusing) the arrow opens the shared preview
+ * card that names the poem; the card is a link too. With none, the arrow is pale and a tooltip says why.
  * Touch screens never hover, so a tap just follows the link.
  */
-export function AdjacentButton({ poem, direction }: { poem: AdjacentPreview | null; direction: "prev" | "next" }) {
+function AdjacentButton({
+  poem,
+  direction,
+  handle,
+}: {
+  poem: AdjacentPreview | null;
+  direction: "prev" | "next";
+  handle: CardHandle;
+}) {
   const Icon = direction === "prev" ? ChevronRightIcon : ChevronLeftIcon;
   const label = direction === "prev" ? "پچھلی نظم" : "اگلی نظم";
 
@@ -122,48 +167,66 @@ export function AdjacentButton({ poem, direction }: { poem: AdjacentPreview | nu
   }
 
   return (
-    <PreviewCard.Root>
-      <PreviewCard.Trigger
-        delay={500}
-        closeDelay={200}
-        href={poem.href}
-        aria-label={`${label}: ${poem.name}`}
-        render={<Link href={poem.href} />}
-        className={clsx(
-          ICON_BOX,
-          FOCUS_RING,
-          "text-gray-700 hover:bg-gray-100 hover:text-gray-900 data-[popup-open]:bg-gray-200 data-[popup-open]:text-gray-900",
-        )}
-      >
-        <Icon aria-hidden className="size-[18px]" strokeWidth={1.8} />
-      </PreviewCard.Trigger>
-      <PreviewCard.Portal>
-        {/* Left edges line up with the arrow, so the card grows into the page rather than off it. */}
-        <PreviewCard.Positioner
-          side="bottom"
-          align="start"
-          alignOffset={-4}
-          sideOffset={8}
-          collisionPadding={12}
-          className="z-50"
-        >
-          <PreviewCard.Popup
-            dir="rtl"
+    <PreviewCard.Trigger
+      handle={handle}
+      payload={{ poem, direction }}
+      delay={500}
+      closeDelay={200}
+      href={poem.href}
+      aria-label={`${label}: ${poem.name}`}
+      render={<Link href={poem.href} />}
+      className={clsx(
+        ICON_BOX,
+        FOCUS_RING,
+        "text-gray-700 hover:bg-gray-100 hover:text-gray-900 data-[popup-open]:bg-gray-200 data-[popup-open]:text-gray-900",
+      )}
+    >
+      <Icon aria-hidden className="size-[18px]" strokeWidth={1.8} />
+    </PreviewCard.Trigger>
+  );
+}
+
+function AdjacentCard({ handle }: { handle: CardHandle }) {
+  return (
+    <PreviewCard.Root handle={handle}>
+      {({ payload }) => (
+        <PreviewCard.Portal>
+          {/* Left edges line up with the arrow, so the card grows into the page rather than off it. */}
+          <PreviewCard.Positioner
+            side="bottom"
+            align="start"
+            alignOffset={-4}
+            sideOffset={8}
+            collisionPadding={12}
             className={clsx(
-              "w-[17rem] rounded-xl border border-gray-200 bg-white font-mehr-nastaliq shadow-[0_12px_32px_-8px_rgba(17,24,39,0.16),0_2px_6px_rgba(17,24,39,0.06)]",
-              POPUP_MOTION,
+              "z-50 h-[var(--positioner-height)] w-[var(--positioner-width)] max-w-[var(--available-width)] transition-[top,left,right,bottom,transform]",
+              GLIDE,
             )}
           >
-            <Link
-              href={poem.href}
-              tabIndex={-1}
-              className="block rounded-xl px-4 pb-3.5 pt-3 text-right hover:bg-gray-50"
+            <PreviewCard.Popup
+              dir="rtl"
+              className={clsx(
+                "relative h-[var(--popup-height,auto)] w-[var(--popup-width,auto)] rounded-xl border border-gray-200 bg-white font-mehr-nastaliq shadow-[0_12px_32px_-8px_rgba(17,24,39,0.16),0_2px_6px_rgba(17,24,39,0.06)]",
+                // Size glides with the position; opening and closing stay quick.
+                "origin-[var(--transform-origin)] transition-[width,height,transform,opacity] duration-[350ms,350ms,150ms,150ms] ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+                "data-[ending-style]:scale-[0.98] data-[starting-style]:scale-[0.98] data-[ending-style]:opacity-0 data-[starting-style]:opacity-0",
+              )}
             >
-              <CardBody poem={poem} direction={direction} />
-            </Link>
-          </PreviewCard.Popup>
-        </PreviewCard.Positioner>
-      </PreviewCard.Portal>
+              <PreviewCard.Viewport className={VIEWPORT_MOTION}>
+                {payload && (
+                  <Link
+                    href={payload.poem.href}
+                    tabIndex={-1}
+                    className="block w-[17rem] px-4 pb-3.5 pt-3 text-right hover:bg-gray-50"
+                  >
+                    <CardBody poem={payload.poem} direction={payload.direction} />
+                  </Link>
+                )}
+              </PreviewCard.Viewport>
+            </PreviewCard.Popup>
+          </PreviewCard.Positioner>
+        </PreviewCard.Portal>
+      )}
     </PreviewCard.Root>
   );
 }
