@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import indexItems from "@/assets/new-index.json";
+import SiteHeader from "@/components/nav/SiteHeader";
 import { urNumberFormat } from "@/utils/intl";
 
 interface Props {
@@ -19,50 +20,53 @@ export default async function Book({ params }: Props) {
   }
 
   return (
-    <div
-      className="mx-auto px-4 pb-10 text-center font-nastaliq leading-[2] sm:px-6 md:max-w-2xl md:px-4 lg:max-w-4xl lg:px-12"
-      dir="rtl"
-    >
-      <div className="my-20 text-4xl">
-        <span className="pe-4">({urNumberFormat.format(bookIndex + 1)})</span> {book.name}
+    <>
+      <SiteHeader />
+      <div
+        className="mx-auto px-4 pb-10 text-center font-nastaliq leading-[2] sm:px-6 md:max-w-2xl md:px-4 lg:max-w-4xl lg:px-12"
+        dir="rtl"
+      >
+        <div className="my-20 text-4xl">
+          <span className="pe-4">({urNumberFormat.format(bookIndex + 1)})</span> {book.name}
+        </div>
+        {book.sections.map((section, sectionIndex) => (
+          <section key={section.id} id={section.id} className="mt-10">
+            {section.name && (
+              <Link
+                href={`#${section.slug}`}
+                className="sticky top-0 block border-b border-gray-200 bg-white py-4 text-xl"
+              >
+                <span className="pe-4">({urNumberFormat.format(sectionIndex + 1)})</span> {section.name}
+              </Link>
+            )}
+
+            {section.poems.map((poem, poemIndex) => (
+              <Link
+                key={poem.id}
+                href={`/${book.slug}/${section.slug}/${poem.slug}`}
+                className="text-baseline flex flex-col gap-x-3 gap-y-2 border-b border-dashed border-gray-300 px-4 py-4 text-start leading-[2] sm:flex-row sm:border-b-0"
+              >
+                <div className="flex gap-x-3">
+                  <div>({urNumberFormat.format(poemIndex + 1)})</div>
+                  <div>{poem.name}</div>
+                </div>
+
+                {(poem.nameAlt as any)?.en && (
+                  <>
+                    <div className="hidden flex-1 border-b border-dashed border-gray-300 sm:block"></div>
+
+                    <div dir="ltr" className="flex gap-x-2 text-start">
+                      <div>{poemIndex + 1}.</div>
+                      <div>{(poem.nameAlt as any)?.en}</div>
+                    </div>
+                  </>
+                )}
+              </Link>
+            ))}
+          </section>
+        ))}
       </div>
-      {book.sections.map((section, sectionIndex) => (
-        <section key={section.id} id={section.id} className="mt-10">
-          {section.name && (
-            <Link
-              href={`#${section.slug}`}
-              className="sticky top-0 block border-b border-gray-200 bg-white py-4 text-xl"
-            >
-              <span className="pe-4">({urNumberFormat.format(sectionIndex + 1)})</span> {section.name}
-            </Link>
-          )}
-
-          {section.poems.map((poem, poemIndex) => (
-            <Link
-              key={poem.id}
-              href={`/${book.slug}/${section.slug}/${poem.slug}`}
-              className="text-baseline flex flex-col gap-x-3 gap-y-2 border-b border-dashed border-gray-300 px-4 py-4 text-start leading-[2] sm:flex-row sm:border-b-0"
-            >
-              <div className="flex gap-x-3">
-                <div>({urNumberFormat.format(poemIndex + 1)})</div>
-                <div>{poem.name}</div>
-              </div>
-
-              {(poem.nameAlt as any)?.en && (
-                <>
-                  <div className="hidden flex-1 border-b border-dashed border-gray-300 sm:block"></div>
-
-                  <div dir="ltr" className="flex gap-x-2 text-start">
-                    <div>{poemIndex + 1}.</div>
-                    <div>{(poem.nameAlt as any)?.en}</div>
-                  </div>
-                </>
-              )}
-            </Link>
-          ))}
-        </section>
-      ))}
-    </div>
+    </>
   );
 }
 

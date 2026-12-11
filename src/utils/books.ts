@@ -1,7 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import indexItems from "@/assets/new-index.json";
 
-
 export const flattenIndex = () => {
   const books = indexItems.map(
     ({ sections, ...book }) =>
@@ -73,4 +72,18 @@ export function findAdjacentPoems(bookId: string, sectionId: string, poemId: str
   }
 
   return { prev, next } as { prev: PoemType; next: PoemType };
+}
+
+/** The poem's 0-based position among its book's poems (the same list prev/next walks), and the total. */
+export function findPoemPosition(bookId: string, sectionId: string, poemId: string) {
+  let index = -1;
+  let total = 0;
+
+  for (const item of flattenIndex()) {
+    if (item.type !== "poem" || item.book.id !== bookId) continue;
+    if (item.section.id === sectionId && item.id === poemId) index = total;
+    total += 1;
+  }
+
+  return { index, total };
 }

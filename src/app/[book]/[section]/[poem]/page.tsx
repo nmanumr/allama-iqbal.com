@@ -6,9 +6,11 @@ import Link from "next/link";
 
 import type PoemType from "@/assets/content/armaghan-e-hijaz/01/01.json";
 import PatchLocationHash from "@/components/PatchLocationHash";
-import { findAdjacentPoems } from "@/utils/books";
+import SiteHeader from "@/components/nav/SiteHeader";
+import { findAdjacentPoems, findPoemPosition } from "@/utils/books";
 
-import { TranslationSettings, TranslationSettingsProvider } from "./TranslationSettings";
+import { MobilePoemHeader, ReadingBar } from "./ReadingNav";
+import { TranslationSettingsProvider } from "./TranslationSettings";
 import { SizeProvider, Stanza } from "./components";
 
 type Props = {
@@ -23,74 +25,93 @@ export default async function Poem({ params }: Props) {
   );
 
   const { next, prev } = findAdjacentPoems(book, section, poemId);
+  const position = findPoemPosition(book, section, poemId);
+
+  const bookHref = `/${poem.bookId}`;
+  const sectionHref = poem.sectionId ? `/${poem.bookId}#${poem.sectionId}` : bookHref;
+  const trail = [
+    { label: poem.bookName, href: bookHref },
+    ...(poem.sectionName ? [{ label: poem.sectionName, href: sectionHref }] : []),
+  ];
+  const adjacent = (p: typeof next) => p && { href: `/${p.book.slug}/${p.section.slug}/${p.slug}`, name: p.name };
 
   return (
     <TranslationSettingsProvider>
       <Suspense fallback={null}>
         <PatchLocationHash />
       </Suspense>
-      <div className="px-4 py-10 text-center font-nastaliq leading-[2] sm:px-6 md:px-4 lg:px-12" dir="rtl">
-        <div dir="ltr" className="flex max-w-fit items-center gap-x-4">
-          <TranslationSettings />
-        </div>
+      {/* One wrapper for bars + poem: `position: sticky` only holds within its parent, and <body> is just
+          one viewport tall (h-full), so the bars would scroll away after the first screen without it. */}
+      <div>
+        <SiteHeader hideOnMobile />
+        <ReadingBar
+          crumbs={[{ label: "کتب", href: "/" }, ...trail, { label: poem.name || poem.bookName }]}
+          position={position}
+          prev={adjacent(prev)}
+          next={adjacent(next)}
+        />
+        <MobilePoemHeader
+          backHref={sectionHref}
+          backLabel={`${poem.bookName} پر واپس`}
+          title={poem.name}
+          crumbs={trail}
+        />
+        <div className="px-4 py-10 text-center font-nastaliq leading-[2] sm:px-6 md:px-4 lg:px-12" dir="rtl">
+          <div
+            dir="rtl"
+            className="mx-auto mb-10 w-full max-w-6xl whitespace-pre-wrap text-center font-nastaliq leading-[2]"
+          >
+            {poem.name && <h1 className="text-4xl font-normal leading-[2]">{poem.name}</h1>}
+            {(poem as any)["name-ur"] && (
+              <div dir="rtl" className="leading-[2.2]">
+                {(poem as any)["name-ur"]}
+              </div>
+            )}
+            {poem["name-en"] && <div dir="ltr">{poem["name-en"]}</div>}
+          </div>
 
-        <div
-          dir="rtl"
-          className="mx-auto mb-10 w-full max-w-6xl whitespace-pre-wrap text-center font-nastaliq leading-[2]"
-        >
-          <Link href={poem.sectionId ? `/${poem.bookId}#${poem.sectionId}` : `/${poem.bookId}`} dir="rtl">
-            {poem.bookName} {poem.sectionName && <>&#183; {poem.sectionName}</>}
-          </Link>
-          {poem.name && <div className="mt-4 text-4xl leading-[2]">{poem.name}</div>}
-          {(poem as any)["name-ur"] && (
-            <div dir="rtl" className="leading-[2.2]">
-              {(poem as any)["name-ur"]}
+          <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-center font-nastaliq leading-[2.2] @container">
+            {poem.Para.map((para) => (
+              <SizeProvider key={para.id}>
+                <Stanza para={para} />
+              </SizeProvider>
+            ))}
+          </div>
+
+          {(poem as { credits?: string }).credits && (
+            <div dir="ltr" className="mx-auto my-2 w-full max-w-6xl px-4 py-2 text-start text-sm text-gray-600">
+              {(poem as { credits?: string }).credits}
             </div>
           )}
-          {poem["name-en"] && <div dir="ltr">{poem["name-en"]}</div>}
-        </div>
 
-        <div className="mx-auto flex w-full max-w-6xl flex-col items-center justify-center font-nastaliq leading-[2.2] @container">
-          {poem.Para.map((para) => (
-            <SizeProvider key={para.id}>
-              <Stanza para={para} />
-            </SizeProvider>
-          ))}
-        </div>
-
-        {(poem as { credits?: string }).credits && (
-          <div dir="ltr" className="mx-auto my-2 w-full max-w-6xl px-4 py-2 text-start text-sm text-gray-600">
-            {(poem as { credits?: string }).credits}
+          <div className="mx-auto mt-24 flex w-full max-w-6xl justify-between gap-x-10 px-4 pb-10 font-nastaliq leading-[1.8] sm:grid-cols-2">
+            {next && (
+              <Link
+                href={`/${next.book.slug}/${next.section.slug}/${next.slug}`}
+                className="flex items-center justify-start gap-x-4 pe-10 text-start text-xl font-semibold"
+              >
+                <ChevronRightIcon className="relative -bottom-4 size-8" />
+                <div className="space-y-4 text-lg">
+                  <div className="text-xs">{[next.book.name, next.section.name].filter(Boolean).join(" > ")}</div>
+                  <div>{next.name}</div>
+                </div>
+              </Link>
+            )}
+            {prev ? (
+              <Link
+                href={`/${prev.book.slug}/${prev.section.slug}/${prev.slug}`}
+                className="hidden items-center justify-end gap-x-4 ps-10 text-end text-xl md:flex"
+              >
+                <div className="space-y-4 text-lg">
+                  <div className="text-xs">{[prev.book.name, prev.section.name].filter(Boolean).join(" > ")}</div>
+                  <div>{prev.name}</div>
+                </div>
+                <ChevronLeftIcon className="relative -bottom-4 size-8" />
+              </Link>
+            ) : (
+              <span />
+            )}
           </div>
-        )}
-
-        <div className="mx-auto mt-24 flex w-full max-w-6xl justify-between gap-x-10 px-4 pb-10 font-nastaliq leading-[1.8] sm:grid-cols-2">
-          {next && (
-            <Link
-              href={`/${next.book.slug}/${next.section.slug}/${next.slug}`}
-              className="flex items-center justify-start gap-x-4 pe-10 text-start text-xl font-semibold"
-            >
-              <ChevronRightIcon className="relative -bottom-4 size-8" />
-              <div className="space-y-4 text-lg">
-                <div className="text-xs">{[next.book.name, next.section.name].filter(Boolean).join(" > ")}</div>
-                <div>{next.name}</div>
-              </div>
-            </Link>
-          )}
-          {prev ? (
-            <Link
-              href={`/${prev.book.slug}/${prev.section.slug}/${prev.slug}`}
-              className="hidden items-center justify-end gap-x-4 ps-10 text-end text-xl md:flex"
-            >
-              <div className="space-y-4 text-lg">
-                <div className="text-xs">{[prev.book.name, prev.section.name].filter(Boolean).join(" > ")}</div>
-                <div>{prev.name}</div>
-              </div>
-              <ChevronLeftIcon className="relative -bottom-4 size-8" />
-            </Link>
-          ) : (
-            <span />
-          )}
         </div>
       </div>
     </TranslationSettingsProvider>

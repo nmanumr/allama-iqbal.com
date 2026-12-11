@@ -1,9 +1,9 @@
 import clsx from "clsx";
 import { Suspense } from "react";
 
-import type { Metadata } from "next";
-import { Noto_Nastaliq_Urdu } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import type { Metadata, Viewport } from "next";
+import { Noto_Nastaliq_Urdu } from "next/font/google";
 import NextTopLoader from "nextjs-toploader";
 import { NuqsAdapter } from "nuqs/adapters/next/app";
 
@@ -14,6 +14,15 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "Allama Iqbal",
   description: "Search the poetry of Allama Muhammad Iqbal — books, poems, and verses in Urdu and Persian.",
+};
+
+// `viewport-fit=cover` lets the page draw under the iPhone home indicator and notch, so
+// `env(safe-area-inset-*)` reports real values for the bottom bar (browser and standalone PWA alike).
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#ffffff",
 };
 
 const font = Noto_Nastaliq_Urdu({
@@ -43,8 +52,10 @@ export default function RootLayout({
           </h2>
           <div className="items-centers grid grid-cols-1 justify-between gap-4 border-t border-gray-100 py-6 md:grid-cols-2">
             <div />
-            <div className="flex items-center px-4 justify-center space-x-4 text-sm/6 font-semibold text-slate-900 md:justify-end">
-              <a target="_blank" href="https://github.com/nmanumr/allama-iqbal.com">Source Code</a>
+            <div className="flex items-center justify-center space-x-4 px-4 text-sm/6 font-semibold text-slate-900 md:justify-end">
+              <a target="_blank" href="https://github.com/nmanumr/allama-iqbal.com">
+                Source Code
+              </a>
             </div>
           </div>
         </footer>

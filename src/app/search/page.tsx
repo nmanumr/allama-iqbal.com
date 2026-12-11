@@ -9,6 +9,7 @@ import Link from "next/link";
 
 import SearchBox from "@/app/search/SearchBox";
 import EmptySearchIllustration from "@/components/EmptySearchIllustration";
+import SiteHeader from "@/components/nav/SiteHeader";
 
 const searchClient = algoliasearch(process.env.NEXT_PUBLIC_ALGOLIA_APP_ID!, process.env.NEXT_PUBLIC_ALGOLIA_API_KEY!);
 
@@ -361,25 +362,28 @@ function NoResults({ query }: { query: string }) {
 
 export default function SearchPage() {
   return (
-    <div
-      className="mx-auto flex min-h-full flex-col px-4 py-10 font-nastaliq leading-[2] sm:px-6 md:max-w-2xl md:px-4 lg:max-w-4xl lg:px-12"
-      dir="rtl"
-    >
-      {/* Plain `InstantSearch`, not `InstantSearchNext`: on client-side navigation the latter re-adds every
-          widget on each render until the first results arrive, piling up thousands of duplicate widgets. */}
-      <InstantSearch
-        future={{ preserveSharedStateOnUnmount: true }}
-        insights
-        searchClient={searchClient}
-        indexName={INDEX_NAME}
+    <div className="flex min-h-full flex-col">
+      <SiteHeader />
+      <div
+        className="mx-auto flex w-full flex-1 flex-col px-4 py-8 font-nastaliq leading-[2] sm:px-6 md:max-w-2xl md:px-4 lg:max-w-4xl lg:px-12"
+        dir="rtl"
       >
-        {/* Suppress unused root-index hits; poems and verses are queried separately. */}
-        <Configure hitsPerPage={0} />
-        <SearchBox />
-        <ResultsBoundary>
-          <SearchResults />
-        </ResultsBoundary>
-      </InstantSearch>
+        {/* Plain `InstantSearch`, not `InstantSearchNext`: on client-side navigation the latter re-adds every
+          widget on each render until the first results arrive, piling up thousands of duplicate widgets. */}
+        <InstantSearch
+          future={{ preserveSharedStateOnUnmount: true }}
+          insights
+          searchClient={searchClient}
+          indexName={INDEX_NAME}
+        >
+          {/* Suppress unused root-index hits; poems and verses are queried separately. */}
+          <Configure hitsPerPage={0} />
+          <SearchBox />
+          <ResultsBoundary>
+            <SearchResults />
+          </ResultsBoundary>
+        </InstantSearch>
+      </div>
     </div>
   );
 }
