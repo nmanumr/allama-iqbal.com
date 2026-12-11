@@ -5,66 +5,39 @@ import Link from "next/link";
 import SiteHeader from "@/components/nav/SiteHeader";
 
 import indexItems from "../assets/new-index.json";
+import BookTimeline, { TimelineBook } from "./BookTimeline";
 
-const languages: Record<string, string> = {
-  ur: "اردو",
-  fa: "فارسی",
-};
+// Publication order; `sort` is stable, so books from the same year keep their index order.
+const books: TimelineBook[] = indexItems
+  .map((book) => ({
+    id: book.id,
+    href: `/${book.slug}`,
+    name: book.name,
+    en: book.nameAlt?.en,
+    year: book.year,
+    language: book.language as TimelineBook["language"],
+    poemCount: book.sections.reduce((sum, section) => sum + section.poems.length, 0),
+  }))
+  .sort((a, b) => Number(a.year) - Number(b.year));
 
-export default async function Home() {
+export default function Home() {
   return (
     <>
       <SiteHeader />
-      <div
-        className="mx-auto px-4 py-8 font-nastaliq leading-[2] sm:px-6 md:max-w-2xl md:px-4 lg:max-w-4xl lg:px-12"
-        dir="rtl"
-      >
+      <main className="safe-px mx-auto max-w-[816px] pb-10 pt-6 font-mehr-nastaliq sm:pt-12" dir="rtl">
         {/* The site bar already shows the name; keep the heading for screen readers and search engines. */}
         <h1 className="sr-only">کلیاتِ اقبال</h1>
 
-        <div className="flex justify-center">
-          <Link
-            href="/search"
-            className="relative flex w-64 items-center gap-x-4 rounded-md bg-gray-100 px-4 py-2.5 hover:bg-gray-200 focus:outline-none"
-          >
-            <MagnifyingGlassIcon className="absolute size-5 text-gray-600" />
-            <div className="w-full text-center text-gray-600">تلاش کریں...</div>
-          </Link>
-        </div>
+        <Link
+          href="/search"
+          className="flex items-center gap-3 rounded-xl border border-gray-200 px-3.5 py-2 text-gray-500 hover:border-gray-300 hover:text-gray-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 sm:px-4"
+        >
+          <MagnifyingGlassIcon aria-hidden className="size-5 shrink-0" strokeWidth={1.7} />
+          <span className="inline-block translate-y-[0.2em] text-base leading-[1.8]">کتاب، نظم یا شعر تلاش کریں</span>
+        </Link>
 
-        <div className="mt-6">
-          {indexItems.map((book, index) => (
-            <Link
-              key={book.id}
-              href={`/${book.slug}`}
-              className="block border-b border-dashed border-gray-300 py-4 pb-4"
-            >
-              <div className="flex flex-col items-stretch justify-between sm:flex-row">
-                <div className="mb-2 flex flex-col items-start space-y-3 text-start sm:mb-0">
-                  <div className="text-lg">
-                    <span className="me-2">({index + 1})</span>
-                    {book.name}
-                  </div>
-                  <div className="text-sm text-gray-600">
-                    {languages[book.language]} • {book.year}
-                  </div>
-                </div>
-                {book.nameAlt?.en && (
-                  <div dir="ltr" className="flex flex-col items-start space-y-3 text-start">
-                    <div className="text-lg">
-                      <span className="me-2">{index + 1}. </span>
-                      {book.nameAlt.en}
-                    </div>
-                    <div className="text-sm text-gray-600">
-                      {book.language === "ur" ? "Urdu" : "Persian"} • {book.year}
-                    </div>
-                  </div>
-                )}
-              </div>
-            </Link>
-          ))}
-        </div>
-      </div>
+        <BookTimeline books={books} />
+      </main>
     </>
   );
 }
